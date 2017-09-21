@@ -5,7 +5,8 @@ bash
     ~/.bash_history : 使用 bash 的历史记录(在使用者的 home 目录下)
     命令补全 : 在输入一个不完整指令的时候按下 [Table] 键可以补全确定唯一的命令,如果根据输入的不完整指令不能确定唯一指令
                 则可以双击 [Table] 查看所有的可能指令
-    设置别名(alias) : alias ll="ls -l" (仅限于本用户本次登录)
+    设置别名(alias) : alias ll='ls -l' (仅限于本用户本次登录)
+        unalias ll : 删除别名
     type [option] command : 查看命令是否为 bash 内置命令
         -a : 将所有包含该 command 命令的路径都显示出来,包括 alias 和 PATH 中定义的
     \ : 转译字符(eg: 按下\+_[Enter] 则是换行,而不是执行)
@@ -28,7 +29,71 @@ bash
             -r : 将变量声明为只读类型(readonly),该变量不可被更改,也不能unset
             -x : 将变量声明为环境变量,相当于 export
             使用 "+" 可以将相关类型取消 eg: declare +r tmp  : 将 tmp 变量的只读性取消
-            
+        ${variable#/*end} : 修改变量,将变量 variable 从左边 / 开始删除到以 end 结束,中间以最短的那部分
+            # 从左开始最短的那部分
+            ## 从左开始最长的那部分
+            * 代表 任何长度的任何字符
+                eg: [ljq@learn ~]$ echo ${path}
+                        /usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ljq/.local/bin:/home/ljq/bin
+                    [ljq@learn ~]$ echo ${path#/*bin:}
+                        /usr/bin:/usr/local/sbin:/usr/sbin:/home/ljq/.local/bin:/home/ljq/bin
+        ${variable%:*end} : 修改变量,将变量 variable 从右边 : 开始删除到以 end 结束,中间最短的那一部分
+            % 从优开始最短的那一部分
+            %% 从优开始最长的那一部分
+                eg: [ljq@learn ~]$ echo ${path}
+                        /usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/home/ljq/.local/bin:/home/ljq/bin
+                    [ljq@learn ~]$ echo ${path%%:*bin}
+                        /usr/local/bin
+        ${variable/old_str/new_str} : 将变量 variable 中包含的第一个 old_str 替换为 new_str
+        ${variable//old_str/new} : 将变量 variable 中包含 old_str 的部分全部替换为 new_str
+
+    用户限定 : ulimit
+        ulimit [option] [value] 限定用户的相关操作(默认作用范围:当前用户本次登录)
+            -H : 硬性限制,使用者一定不能超过该限定值(类似于机器所能承受的最大载荷)
+            -S : 软限制,使用者超过该值会有警告(类似于机器限定的载荷),一般软限制比硬限制小
+            -a : 后边不接参数,列出所有限制额度
+            -c : 限制核心文件(core file)的最大容量(核心文件: 程序崩溃时,系统可能会将内存中的文件写入文件,这类文件称为核心文件)
+            -f : 限制此 shell 可以建立的最大文件(单位: Kbytes)
+            -l : 限制内存的容量
+            -t : 限制 CPU 的使用时间(单位: s)
+            -u : 单一使用者可以使用程序的最大数量
+                eg: ulimit -f 10240 : 限制使用者可以创建的最大文件为 10M
+    
+    输入命令历史 : history
+        history [option] hisfiles 显示当前用户的输入命令的历史
+            n : n 为数字,表示显示最近 n 此输入命令
+            -c : 将目前的 shell 中所有的 history 内容清空
+            -a : 将目前新增的 history 指令保存到 hisflies 中,如果没有指定保存的文件路径(hisfiles),默认保存在 ~/.bash_history  中
+            -r : 将 hisfile 的内容督导目前 shell 的 history 内存中
+            -w : 将目前的 history 内存中的内容写入 hisfiles 中(会清除原来保存的记录)
+            s
+    登录界面 
+        /etc/motd : 远程登录的欢迎界面(root 可编辑修改)
+        /etc/issue : 本机登录的欢迎界面(root 可编辑修改)
+    
+    shell 命令快捷键:
+        Crtl + C : 结束当前进程
+        Crtl + D : 输入结束(EOF,eg: 邮件结束的时候)
+        Crtl + M : 相当于 Enter 
+        Ctrl + S : 暂停屏幕的输出
+        Crtl + Q : 恢复屏幕的输出
+        Crtl + U : 在提示字符下,删除郑航命令
+        Ctrl + Z : 暂停当前命令
+    shell 特殊符号
+        * : 代表 0个到无数个 任意字符
+        ? : 代表 一定有一个 任意字符
+        [] : 代表 一定有一个在括号内的字符 eg: [asdf] 表示 一定有一个字符,可能是 a,s,d,f 中的任意一个
+        [-] : 代表 在编码顺序内的所有字符 。eg: [0-9] 代表 0 到9 之间的所有数字 [a-z] [A-Z] 类似
+        [^] : 代表 不包括括号内的字符,即当前字符不属于括号内提供的字符,eg: [^asd] : 表示一定有一个字符,但是不是 a,s,d
+        
+        
+        
+
+
+      
+ 
+
+
      
 
   
