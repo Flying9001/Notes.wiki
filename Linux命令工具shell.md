@@ -102,6 +102,12 @@ bash
         `` : 反引号中间为可以先执行的命令(也可以用$())
 	() : 小括号中间程序表示在子 shell 中执行
 	{} : 大括号中间为命令程序块
+        
+    Linux 输入/输出
+        standard output : 标准输出
+	standard error output : 标准错误输出
+	
+
 
         
 
